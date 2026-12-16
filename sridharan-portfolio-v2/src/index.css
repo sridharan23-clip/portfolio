@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: #ff5a36;
+    color: #121212;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 3px solid #121212;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #f4efe6;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .label {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-muted;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full border-2 border-ink px-6 py-3 text-sm font-semibold transition-all duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-ink hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_#121212];
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink hover:bg-ink hover:text-cream;
+  }
+  .card {
+    @apply rounded-3xl border-2 border-ink bg-card transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-[5px_5px_0_0_#121212];
+  }
+  .chip {
+    @apply rounded-full border border-ink/30 bg-cream px-3 py-1 text-xs font-medium text-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
